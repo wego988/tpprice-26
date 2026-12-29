@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>台北市預售屋實價登錄統計</title>
+  <title>台北12區預售屋實價登錄統計</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root {
@@ -105,23 +105,12 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: baseline;
       gap: 8px;
       margin-bottom: 18px;
     }
-    .header-title-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
     .header h1 { font-size: 22px; font-weight: 700; }
-    .header-desc {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
-      min-height: 1.2em;
-    }
-    .updated { font-size: 12px; color: var(--muted); padding-top: 4px; }
+    .updated { font-size: 12px; color: var(--muted); }
 
     /* KPI 卡片 */
     .kpi-grid {
@@ -270,7 +259,6 @@
       }
       .main { padding: 14px 12px 24px; }
       .header h1 { font-size: 18px; }
-      .header-desc { font-size: 12px; }
       .kpi-val { font-size: 20px; }
       .chart-grid { grid-template-columns: 1fr; gap: 12px; }
       .chart-card { padding: 12px; }
@@ -284,7 +272,7 @@
 <body>
 
   <aside class="sidebar" id="sidebar">
-    <div class="brand" id="brandTitle">台北市預售屋實價登錄統計</div>
+    <div class="brand" id="brandTitle">台北12區預售屋統計</div>
     <div class="nav-list" id="navList">
       <button class="nav-btn active" data-view="overview">總覽（12區）</button>
       <div class="nav-label">各行政區月趨勢</div>
@@ -363,8 +351,8 @@
 
     function onDataLoaded(data) {
       GLOBAL_DATA = data;
-      document.title = '台北市預售屋實價登錄統計';
-      document.getElementById('brandTitle').innerText = '台北市預售屋實價登錄統計';
+      document.title = data.title || '台北12區預售屋實價登錄統計';
+      document.getElementById('brandTitle').innerText = data.title || '台北12區預售屋統計';
 
       const navContainer = document.getElementById('districtNav');
       navContainer.innerHTML = '';
@@ -437,10 +425,7 @@
       const main = document.getElementById('main');
       main.innerHTML = `
         <div class="header">
-          <div class="header-title-group">
-            <h1>台北12區預售屋實價登錄統計</h1>
-            <div class="header-desc" id="headerDesc">資料來源：內政部實價登錄(住家用/11層含以上有電梯/住宅大樓/不含露台戶/不含套房)</div>
-          </div>
+          <h1>${data.title} - 總覽</h1>
           <div class="updated">${rangeText}｜更新：${data.updatedAt || '-'}</div>
         </div>
         <div class="kpi-grid">
@@ -624,10 +609,7 @@
       const main = document.getElementById('main');
       main.innerHTML = `
         <div class="header">
-          <div class="header-title-group">
-            <h1>台北12區預售屋實價登錄統計</h1>
-            <div class="header-desc" id="headerDesc">${districtName}區 — 月趨勢｜資料來源：內政部實價登錄</div>
-          </div>
+          <h1>${districtName}區 — 月趨勢</h1>
           <div class="updated">${rangeText}｜總件數：${fmtInt(totalDistCount)} 筆</div>
         </div>
         <div class="chart-grid ${isLongSeries ? 'single-col' : ''}">
